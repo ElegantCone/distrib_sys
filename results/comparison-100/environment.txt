@@ -1,0 +1,16 @@
+java.runtime.version=25.0.5.1+2-LTS
+os.name=Linux
+os.version=6.18.58.1-microsoft-standard-WSL2
+os.arch=amd64
+available_processors=8
+timeout_ms=2000
+deployment=one-container-per-node
+planned_runs=450
+planned_messages=2250
+started_at=2026-12-14T20:16:10+03:00
+finished_at=2026-12-14T22:12:28+03:00
+duration_ms=6978000
+exit_code=0
+jar_path=build/libs/distributed-system-1.0-SNAPSHOT.jar
+jar_sha256=8d236207db17164c8fb95373a5d25a1078c9269ca5d2b3bbfc118f4fd811673f
+image_id=sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a

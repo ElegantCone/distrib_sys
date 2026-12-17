@@ -1,0 +1,36 @@
+x-runtime: &runtime
+  image: "${BENCH_IMAGE:?}"
+  user: "${BENCH_USER:?}"
+  labels:
+    org.itmo.udp-bench: "${BENCH_PROJECT:?}"
+  volumes:
+    - type: bind
+      source: "${BENCH_JAR:?}"
+      target: /bench.jar
+      read_only: true
+
+services:
+  init:
+    <<: *runtime
+    entrypoint: [java, -Xms32m, -Xmx256m, -Xss256k, -jar, /bench.jar]
+  node:
+    <<: *runtime
+    mem_limit: 48m
+    pids_limit: 32
+    entrypoint:
+      - java
+      - -Xms2m
+      - -Xmx12m
+      - -Xss256k
+      - -XX:+UseSerialGC
+      - -XX:ActiveProcessorCount=1
+      - -XX:TieredStopAtLevel=1
+      - -XX:ReservedCodeCacheSize=16m
+      - -XX:-UsePerfData
+      - -jar
+      - /bench.jar
+      - worker
+      - --coordinator
+      - "${BENCH_COORDINATOR:?}"
+      - --interface
+      - "${BENCH_INTERFACE:?}"
